@@ -266,6 +266,57 @@
       margin-top: 0.5rem;
     }
 
+    /* Categorías */
+    .categoria-container {
+      margin-bottom: 2.5rem;
+    }
+    .categoria-header {
+      background: #FFFFFF;
+      padding: 1.2rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(216, 179, 143, 0.2);
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .categoria-header:hover {
+      background: #F5EDE5;
+    }
+    .categoria-header h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #16374B;
+      letter-spacing: -0.2px;
+    }
+    .categoria-header .categoria-count {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #16374B;
+      opacity: 0.6;
+      margin-left: 1rem;
+    }
+    .categoria-header i {
+      font-size: 1.2rem;
+      color: #D8B38F;
+      transition: 0.3s;
+    }
+    .categoria-header i.rotated {
+      transform: rotate(180deg);
+    }
+    .categoria-productos {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2.2rem;
+      margin-top: 1.5rem;
+      padding: 0.5rem 0;
+    }
+    .categoria-productos.open {
+      display: grid;
+    }
+
     /* Flashcard elegante */
     .flashcard {
       background: transparent;
@@ -586,7 +637,6 @@
         <div class="circle-item">
           <div class="circle-icon"><i class="fas fa-shield-alt"></i></div>
           <span>5 años garantía</span>
-    
         </div>
       </div>
     </div>
@@ -597,7 +647,7 @@
 <section id="productos-section" class="page-section">
   <div class="container">
     <h2>Colección Sala</h2>
-    <div class="grid-20" id="productosGrid"></div>
+    <div id="categoriasContainer"></div>
   </div>
 </section>
 
@@ -627,37 +677,37 @@
   // 30 PRODUCTOS DE SALA - Conservando todos tus productos originales con sus imágenes
   const productos = [
     // Tus productos originales (1-20)
-    { id: 1, nombre: "Sofá de 2 Plazas", precio: 349, especs: "Alto respaldo · Tapiz en lino · Patas de nogal · Ancho 210cm", madera: "Nogal", acabado: "Mate natural", dimensiones: "210 x 85 x 90 cm", img: "sofa 2 plazas.jpg" },
-    { id: 2, nombre: "Butaca Lunar", precio: 389, especs: "Estructura de fresno · Cojín extraíble · 85cm ancho", madera: "Fresno", acabado: "Aceite natural", dimensiones: "85 x 80 x 75 cm", img: "butaca lunar.jpg" },
-    { id: 3, nombre: "Mesón de Centro", precio: 279, especs: "Tapa de mármol reconstituido · Cajón oculto · 120cm", madera: "Roble", acabado: "Barniz mate", dimensiones: "120 x 60 x 45 cm", img: "mesa de centro.jpeg" },
-    { id: 4, nombre: "Estantería Alnilam", precio: 329, especs: "4 niveles modulares · Madera de roble · 180cm alto", madera: "Roble", acabado: "Laca natural", dimensiones: "180 x 80 x 35 cm", img: "estanteria.jpeg" },
-    { id: 5, nombre: "Sillón Reclinable", precio: 449, especs: "Mecanismo reclinable · Tapiz eco-cuero · Base giratoria", madera: "Haya", acabado: "Tinte oscuro", dimensiones: "95 x 85 x 105 cm", img: "sillon relax.jpeg" },
-    { id: 6, nombre: "Banco de Entrada", precio: 129, especs: "Asiento tapizado · Estante inferior · 100cm largo", madera: "Pino", acabado: "Cera natural", dimensiones: "100 x 40 x 45 cm", img: "banco.jpeg" },
-    { id: 7, nombre: "Mesa Auxiliar", precio: 325, especs: "Diseño escandinavo · Madera de abedul · 45cm diámetro", madera: "Abedul", acabado: "Aceite de linaza", dimensiones: "45 x 45 x 50 cm", img: "mesa auxiliar.jpeg" },
-    { id: 8, nombre: "Sofá Esquinero", precio: 129, especs: "Configurable L · Chaise larga · Fundas lavables", madera: "Nogal", acabado: "Mate natural", dimensiones: "250 x 180 x 85 cm", img: "sofa.jpeg" },
-    { id: 9, nombre: "Mueble TV", precio: 499, especs: "Compartimentos cerrados · Cablepass · 180cm ancho", madera: "Roble", acabado: "Barniz satinado", dimensiones: "180 x 45 x 55 cm", img: "mueble tv.jpeg" },
-    { id: 10, nombre: "Puff Tapizado", precio: 119, especs: "Algodón orgánico · Versátil · 45x45cm", madera: "Abedul", acabado: "Cera natural", dimensiones: "45 x 45 x 40 cm", img: "puff.jpeg" },
-    { id: 11, nombre: "Librero Abierto", precio: 239, especs: "Estantes asimétricos · Fondo de bambú · 140cm", madera: "Bambú", acabado: "Aceite natural", dimensiones: "140 x 90 x 35 cm", img: "librero.jpeg" },
-    { id: 12, nombre: "Sillón Mecedora", precio: 279, especs: "Madera laminada · Cojín desenfundable · 78cm", madera: "Haya", acabado: "Tinte natural", dimensiones: "78 x 70 x 95 cm", img: "sillamecedora.jpeg" },
-    { id: 13, nombre: "Mesa de Centro Elevable", precio: 389, especs: "Tapa que sube · Almacenaje interior · Roble macizo", madera: "Roble", acabado: "Barniz mate", dimensiones: "120 x 70 x 45-65 cm", img: "mesaele.jpeg" },
-    { id: 14, nombre: "Repisa Flotante", precio: 849, especs: "2 piezas de nogal · Soporte oculto · 60cm c/u", madera: "Nogal", acabado: "Mate natural", dimensiones: "60 x 25 x 5 cm", img: "repisa.jpeg" },
-    { id: 15, nombre: "Sillón de Visita", precio: 219, especs: "Estructura de haya · Tapiz de tweed · 65cm ancho", madera: "Haya", acabado: "Tinte oscuro", dimensiones: "65 x 70 x 80 cm", img: "sillon visita.jpeg" },
-    { id: 16, nombre: "Mesa de Esquina", precio: 149, especs: "Forma triangular · Ideal para espacios reducidos", madera: "Pino", acabado: "Cera natural", dimensiones: "60 x 60 x 50 cm", img: "mesa esquina.jpeg" },
-    { id: 17, nombre: "Banco Zapatero", precio: 505, especs: "Dos niveles · Ratán y metal · 80cm", madera: "Ratán", acabado: "Barniz natural", dimensiones: "80 x 35 x 45 cm", img: "banco zapatero.jpeg" },
-    { id: 18, nombre: "Sofá Cama Compact", precio: 430, especs: "Mecanismo fácil · Colchón integrado · 140cm", madera: "Nogal", acabado: "Mate natural", dimensiones: "140 x 85 x 90 cm", img: "sofa cama.jpeg" },
-    { id: 19, nombre: "Mesa Auxiliar Nido", precio: 159, especs: "Juego de 2 mesas anidadas · Metal + madera", madera: "Roble", acabado: "Barniz satinado", dimensiones: "50-70 x 40 x 45 cm", img: "mesa auxiliar nido.jpeg" },
-    { id: 20, nombre: "Biombo Divisorio", precio: 134, especs: "3 paneles de mimbre · Bisagras metálicas · 170cm", madera: "Mimbre", acabado: "Aceite natural", dimensiones: "170 x 50 x 3 cm", img: "biombo.jpeg" },
+    { id: 1, nombre: "Sofá de 2 Plazas", precio: 349, especs: "Alto respaldo · Tapiz en lino · Patas de nogal · Ancho 210cm", madera: "Nogal", acabado: "Mate natural", dimensiones: "210 x 85 x 90 cm", img: "sofa 2 plazas.jpg", categoria: "Sofás" },
+    { id: 2, nombre: "Butaca Lunar", precio: 389, especs: "Estructura de fresno · Cojín extraíble · 85cm ancho", madera: "Fresno", acabado: "Aceite natural", dimensiones: "85 x 80 x 75 cm", img: "butaca lunar.jpg", categoria: "Sillones" },
+    { id: 3, nombre: "Mesón de Centro", precio: 279, especs: "Tapa de mármol reconstituido · Cajón oculto · 120cm", madera: "Roble", acabado: "Barniz mate", dimensiones: "120 x 60 x 45 cm", img: "mesa de centro.jpeg", categoria: "Mesas" },
+    { id: 4, nombre: "Estantería Alnilam", precio: 329, especs: "4 niveles modulares · Madera de roble · 180cm alto", madera: "Roble", acabado: "Laca natural", dimensiones: "180 x 80 x 35 cm", img: "estanteria.jpeg", categoria: "Estanterías" },
+    { id: 5, nombre: "Sillón Reclinable", precio: 449, especs: "Mecanismo reclinable · Tapiz eco-cuero · Base giratoria", madera: "Haya", acabado: "Tinte oscuro", dimensiones: "95 x 85 x 105 cm", img: "sillon relax.jpeg", categoria: "Sillones" },
+    { id: 6, nombre: "Mueble de Entrada", precio: 129, especs: "Asiento tapizado · Estante inferior · 100cm largo", madera: "Pino", acabado: "Cera natural", dimensiones: "100 x 40 x 45 cm", img: "banco.jpeg", categoria: "Mueble de Entrada" },
+    { id: 7, nombre: "Mesa Auxiliar", precio: 325, especs: "Diseño escandinavo · Madera de abedul · 45cm diámetro", madera: "Abedul", acabado: "Aceite de linaza", dimensiones: "45 x 45 x 50 cm", img: "mesa auxiliar.jpeg", categoria: "Mesas" },
+    { id: 8, nombre: "Sofá Esquinero", precio: 129, especs: "Configurable L · Chaise larga · Fundas lavables", madera: "Nogal", acabado: "Mate natural", dimensiones: "250 x 180 x 85 cm", img: "sofa.jpeg", categoria: "Sofás" },
+    { id: 9, nombre: "Mueble TV", precio: 499, especs: "Compartimentos cerrados · Cablepass · 180cm ancho", madera: "Roble", acabado: "Barniz satinado", dimensiones: "180 x 45 x 55 cm", img: "mueble tv.jpeg", categoria: "Muebles TV" },
+    { id: 10, nombre: "Puff Tapizado", precio: 119, especs: "Algodón orgánico · Versátil · 45x45cm", madera: "Abedul", acabado: "Cera natural", dimensiones: "45 x 45 x 40 cm", img: "puff.jpeg", categoria: "Puffs" },
+    { id: 11, nombre: "Librero Abierto", precio: 239, especs: "Estantes asimétricos · Fondo de bambú · 140cm", madera: "Bambú", acabado: "Aceite natural", dimensiones: "140 x 90 x 35 cm", img: "librero.jpeg", categoria: "Estanterías" },
+    { id: 12, nombre: "Sillón Mecedora", precio: 279, especs: "Madera laminada · Cojín desenfundable · 78cm", madera: "Haya", acabado: "Tinte natural", dimensiones: "78 x 70 x 95 cm", img: "sillamecedora.jpeg", categoria: "Sillones" },
+    { id: 13, nombre: "Mesa de Centro Elevable", precio: 389, especs: "Tapa que sube · Almacenaje interior · Roble macizo", madera: "Roble", acabado: "Barniz mate", dimensiones: "120 x 70 x 45-65 cm", img: "mesaele.jpeg", categoria: "Mesas" },
+    { id: 14, nombre: "Repisa Flotante", precio: 849, especs: "2 piezas de nogal · Soporte oculto · 60cm c/u", madera: "Nogal", acabado: "Mate natural", dimensiones: "60 x 25 x 5 cm", img: "repisa.jpeg", categoria: "Repisas" },
+    { id: 15, nombre: "Sillón de Visita", precio: 219, especs: "Estructura de haya · Tapiz de tweed · 65cm ancho", madera: "Haya", acabado: "Tinte oscuro", dimensiones: "65 x 70 x 80 cm", img: "sillon visita.jpeg", categoria: "Sillones" },
+    { id: 16, nombre: "Mesa de Esquina", precio: 149, especs: "Forma triangular · Ideal para espacios reducidos", madera: "Pino", acabado: "Cera natural", dimensiones: "60 x 60 x 50 cm", img: "mesa esquina.jpeg", categoria: "Mesas" },
+    { id: 17, nombre: "Zapatero", precio: 505, especs: "Dos niveles · Ratán y metal · 80cm", madera: "Ratán", acabado: "Barniz natural", dimensiones: "80 x 35 x 45 cm", img: "banco zapatero.jpeg", categoria: "Mueble de Entrada" },
+    { id: 18, nombre: "Sofá Cama Compact", precio: 430, especs: "Mecanismo fácil · Colchón integrado · 140cm", madera: "Nogal", acabado: "Mate natural", dimensiones: "140 x 85 x 90 cm", img: "sofa cama.jpeg", categoria: "Sofás" },
+    { id: 19, nombre: "Mesa Auxiliar Nido", precio: 159, especs: "Juego de 2 mesas anidadas · Metal + madera", madera: "Roble", acabado: "Barniz satinado", dimensiones: "50-70 x 40 x 45 cm", img: "mesa auxiliar nido.jpeg", categoria: "Mesas" },
+    { id: 20, nombre: "Biombo Divisorio", precio: 134, especs: "3 paneles de mimbre · Bisagras metálicas · 170cm", madera: "Mimbre", acabado: "Aceite natural", dimensiones: "170 x 50 x 3 cm", img: "biombo.jpeg", categoria: "Biombos" },
 
-    // Nuevos 10 productos (21-30) con imágenes placeholder
-    { id: 21, nombre: "Sillón de Lectura", precio: 299, especs: "Diseño envolvente · Tapiz de lana · Patas de ébano", madera: "Ébano", acabado: "Mate profundo", dimensiones: "85 x 80 x 100 cm", img: "sillonlectura.jpeg" },
-    { id: 22, nombre: "Mesa de Té Japandi", precio: 199, especs: "Estilo Japonés · Madera de cerezo · 90cm diámetro", madera: "Cerezo", acabado: "Aceite natural", dimensiones: "90 x 90 x 40 cm", img: "mesate.jpg" },
-    { id: 23, nombre: "Estante Flotante Triple", precio: 89, especs: "Diseño minimalista · 3 piezas · Soporte invisible", madera: "Nogal", acabado: "Mate natural", dimensiones: "80 x 25 x 5 cm", img: "flotantetriple.jpg"},
-    { id: 25, nombre: "Mesa de Centro Redonda", precio: 249, especs: "Tapa de mármol · Base de metal · 80cm diámetro", madera: "Nogal", acabado: "Laca natural", dimensiones: "80 x 80 x 45 cm", img: "mesadecentro.jpg" },
-    { id: 26, nombre: "Taburete de Bar", precio: 99, especs: "Altura ajustable · Tapiz eco-cuero · 65cm", madera: "Haya", acabado: "Tinte oscuro", dimensiones: "40 x 40 x 65 cm", img: "taburete.jpeg" },
-    { id: 27, nombre: "Mueble de TV Low", precio: 349, especs: "Diseño bajo · Madera de nogal · 160cm ancho", madera: "Nogal", acabado: "Mate natural", dimensiones: "160 x 40 x 45 cm", img: "muebletvlow.jpeg" },
-    { id: 28, nombre: "Repisa de Pared Orgánica", precio: 69, especs: "Diseño orgánico · 3 niveles · Fijación oculta", madera: "Pino", acabado: "Cera natural", dimensiones: "70 x 30 x 5 cm", img: "repisaorga.jpeg" },
-    { id: 29, nombre: "Sillón de Visita Tapizado", precio: 159, especs: "Estructura de fresno · Tapiz de algodón · 60cm", madera: "Fresno", acabado: "Aceite de linaza", dimensiones: "60 x 65 x 75 cm", img: "sillon.jpeg" },
-    { id: 30, nombre: "Mesa Auxiliar Triple", precio: 179, especs: "3 alturas · Madera de pino · Juego de mesas", madera: "Pino", acabado: "Barniz natural", dimensiones: "50-70 x 40 x 45 cm", img: "mesaauxiliartriple.jpeg" }
+    // Nuevos 10 productos (21-30)
+    { id: 21, nombre: "Sillón de Lectura", precio: 299, especs: "Diseño envolvente · Tapiz de lana · Patas de ébano", madera: "Ébano", acabado: "Mate profundo", dimensiones: "85 x 80 x 100 cm", img: "sillonlectura.jpeg", categoria: "Sillones" },
+    { id: 22, nombre: "Mesa de Té Japandi", precio: 199, especs: "Estilo Japonés · Madera de cerezo · 90cm diámetro", madera: "Cerezo", acabado: "Aceite natural", dimensiones: "90 x 90 x 40 cm", img: "mesate.jpg", categoria: "Mesas" },
+    { id: 23, nombre: "Estante Flotante Triple", precio: 89, especs: "Diseño minimalista · 3 piezas · Soporte invisible", madera: "Nogal", acabado: "Mate natural", dimensiones: "80 x 25 x 5 cm", img: "flotantetriple.jpg", categoria: "Repisas" },
+    { id: 25, nombre: "Mesa de Centro Redonda", precio: 249, especs: "Tapa de mármol · Base de metal · 80cm diámetro", madera: "Nogal", acabado: "Laca natural", dimensiones: "80 x 80 x 45 cm", img: "mesadecentro.jpg", categoria: "Mesas" },
+    { id: 26, nombre: "Taburete de Bar", precio: 99, especs: "Altura ajustable · Tapiz eco-cuero · 65cm", madera: "Haya", acabado: "Tinte oscuro", dimensiones: "40 x 40 x 65 cm", img: "taburete.jpeg", categoria: "Taburetes" },
+    { id: 27, nombre: "Mueble de TV Low", precio: 349, especs: "Diseño bajo · Madera de nogal · 160cm ancho", madera: "Nogal", acabado: "Mate natural", dimensiones: "160 x 40 x 45 cm", img: "muebletvlow.jpeg", categoria: "Muebles TV" },
+    { id: 28, nombre: "Repisa de Pared Orgánica", precio: 69, especs: "Diseño orgánico · 3 niveles · Fijación oculta", madera: "Pino", acabado: "Cera natural", dimensiones: "70 x 30 x 5 cm", img: "repisaorga.jpeg", categoria: "Repisas" },
+    { id: 29, nombre: "Sillón de Visita Tapizado", precio: 159, especs: "Estructura de fresno · Tapiz de algodón · 60cm", madera: "Fresno", acabado: "Aceite de linaza", dimensiones: "60 x 65 x 75 cm", img: "sillon.jpeg", categoria: "Sillones" },
+    { id: 30, nombre: "Mesa Auxiliar Triple", precio: 179, especs: "3 alturas · Madera de pino · Juego de mesas", madera: "Pino", acabado: "Barniz natural", dimensiones: "50-70 x 40 x 45 cm", img: "mesaauxiliartriple.jpeg", categoria: "Mesas" }
   ];
 
   const teamMembers = [
@@ -711,37 +761,121 @@
     overlay.classList.add('active');
   }
 
+  function crearFlashcard(producto) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    
+    const flash = document.createElement('div');
+    flash.className = 'flashcard';
+    
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    
+    const front = document.createElement('div');
+    front.className = 'card-front';
+    front.innerHTML = `<img src="${producto.img}" alt="${producto.nombre}"><h4>${producto.nombre}</h4>`;
+    
+    const back = document.createElement('div');
+    back.className = 'card-back';
+    back.innerHTML = `
+      <i class="fas fa-ruler-combined"></i>
+      <div class="specs">${producto.especs}</div>
+      <div class="specs-detail">
+        <span><strong>Madera:</strong> ${producto.madera}</span><br>
+        <span><strong>Acabado:</strong> ${producto.acabado}</span><br>
+        <span><strong>Medidas:</strong> ${producto.dimensiones}</span>
+      </div>
+    `;
+    
+    inner.appendChild(front);
+    inner.appendChild(back);
+    flash.appendChild(inner);
+    
+    const footer = document.createElement('div');
+    footer.className = 'product-footer';
+    footer.innerHTML = `<span class="price">$${producto.precio}</span><button class="add-to-cart"><i class="fas fa-cart-plus"></i> Comprar</button>`;
+    
+    card.appendChild(flash);
+    card.appendChild(footer);
+    
+    flash.addEventListener('mouseenter', () => flash.classList.add('flipped'));
+    flash.addEventListener('mouseleave', () => flash.classList.remove('flipped'));
+    flash.addEventListener('click', (e) => { e.stopPropagation(); flash.classList.toggle('flipped'); });
+    footer.querySelector('.add-to-cart').addEventListener('click', (e) => { e.stopPropagation(); addToCart(producto); });
+    
+    return card;
+  }
+
+  function renderProductosEnCategorias() {
+    const container = document.getElementById('categoriasContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    // Agrupar productos por categoría
+    const categorias = {};
+    productos.forEach(p => {
+      if (!categorias[p.categoria]) {
+        categorias[p.categoria] = [];
+      }
+      categorias[p.categoria].push(p);
+    });
+    
+    // Ordenar categorías alfabéticamente
+    const categoriasOrdenadas = Object.keys(categorias).sort();
+    
+    categoriasOrdenadas.forEach(cat => {
+      const catContainer = document.createElement('div');
+      catContainer.className = 'categoria-container';
+      
+      // Header de categoría
+      const header = document.createElement('div');
+      header.className = 'categoria-header';
+      header.innerHTML = `
+        <div>
+          <h3>${cat} <span class="categoria-count">(${categorias[cat].length} productos)</span></h3>
+        </div>
+        <i class="fas fa-chevron-down"></i>
+      `;
+      
+      // Grid de productos
+      const grid = document.createElement('div');
+      grid.className = 'categoria-productos';
+      
+      categorias[cat].forEach(p => {
+        const card = crearFlashcard(p);
+        grid.appendChild(card);
+      });
+      
+      catContainer.appendChild(header);
+      catContainer.appendChild(grid);
+      container.appendChild(catContainer);
+      
+      // Evento click para expandir/colapsar
+      header.addEventListener('click', () => {
+        const isOpen = grid.classList.contains('open');
+        if (isOpen) {
+          grid.classList.remove('open');
+          header.querySelector('i').classList.remove('rotated');
+        } else {
+          grid.classList.add('open');
+          header.querySelector('i').classList.add('rotated');
+        }
+      });
+      
+      // Abrir la primera categoría por defecto
+      if (cat === categoriasOrdenadas[0]) {
+        grid.classList.add('open');
+        header.querySelector('i').classList.add('rotated');
+      }
+    });
+  }
+
   function renderGrid(elementId, productosArray) {
     const grid = document.getElementById(elementId);
     if (!grid) return;
     grid.innerHTML = '';
     productosArray.forEach(prod => {
-      const card = document.createElement('div'); card.className = 'product-card';
-      const flash = document.createElement('div'); flash.className = 'flashcard';
-      const inner = document.createElement('div'); inner.className = 'card-inner';
-      const front = document.createElement('div'); front.className = 'card-front';
-      front.innerHTML = `<img src="${prod.img}" alt="${prod.nombre}"><h4>${prod.nombre}</h4>`;
-      const back = document.createElement('div'); back.className = 'card-back';
-      back.innerHTML = `
-        <i class="fas fa-ruler-combined"></i>
-        <div class="specs">${prod.especs}</div>
-        <div class="specs-detail">
-          <span><strong>Madera:</strong> ${prod.madera}</span><br>
-          <span><strong>Acabado:</strong> ${prod.acabado}</span><br>
-          <span><strong>Medidas:</strong> ${prod.dimensiones}</span>
-        </div>
-
-      `;
-      inner.appendChild(front); inner.appendChild(back);
-      flash.appendChild(inner);
-      const footer = document.createElement('div'); footer.className = 'product-footer';
-      footer.innerHTML = `<span class="price">$${prod.precio}</span><button class="add-to-cart"><i class="fas fa-cart-plus"></i> Comprar</button>`;
-      card.appendChild(flash); card.appendChild(footer);
-      
-      flash.addEventListener('mouseenter', () => flash.classList.add('flipped'));
-      flash.addEventListener('mouseleave', () => flash.classList.remove('flipped'));
-      flash.addEventListener('click', (e) => { e.stopPropagation(); flash.classList.toggle('flipped'); });
-      footer.querySelector('.add-to-cart').addEventListener('click', (e) => { e.stopPropagation(); addToCart(prod); });
+      const card = crearFlashcard(prod);
       grid.appendChild(card);
     });
   }
@@ -751,7 +885,8 @@
     if (!container) return;
     container.innerHTML = '';
     teamMembers.forEach(m => {
-      const div = document.createElement('div'); div.className = 'team-card';
+      const div = document.createElement('div');
+      div.className = 'team-card';
       div.innerHTML = `<i class="fas fa-user-friends"></i><h4>${m.nombre}</h4><p>${m.rol}</p>`;
       container.appendChild(div);
     });
@@ -799,7 +934,7 @@
 
   // Inicializar todo
   renderGrid('destacadosGrid', productos.slice(0,5));
-  renderGrid('productosGrid', productos);
+  renderProductosEnCategorias();
   renderTeam();
   showSection('inicio');
   updateCartUI();
